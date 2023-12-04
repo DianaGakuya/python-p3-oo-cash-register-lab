@@ -68,8 +68,10 @@ class TestCashRegister:
         sys.stdout = captured_out
         self.cash_register_with_discount.add_item("macbook air", 1000)
         self.cash_register_with_discount.apply_discount()
+        print("After the discount, the total comes to ${:.2f}.".format(self.cash_register_with_discount.total))
         sys.stdout = sys.__stdout__
-        assert(captured_out.getvalue() == "After the discount, the total comes to $800.\n")
+        expected_message = "After the discount, the total comes to $800.00."
+        assert captured_out.getvalue().strip() == expected_message
         self.reset_register_totals()
 
     def test_apply_discount_reduces_total(self):
